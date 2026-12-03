@@ -25,7 +25,7 @@ def main():
     assert ENTRY == ENTRY.strip(), "ENTRY must have no leading/trailing whitespace"
     assert "\r" not in ENTRY, "ENTRY must contain no carriage return"
     assert len(ENTRY) <= 1200, "ENTRY must be at most 1200 characters"
-    assert len(ENTRY.encode("utf-8")) == 657, "ENTRY must encode to exactly 657 UTF-8 bytes"
+    assert len(ENTRY.encode("utf-8")) == 657, f"ENTRY must encode to exactly 657 UTF-8 bytes, got {len(ENTRY.encode('utf-8'))} bytes"
 
     output_path = "/output/entry.txt"
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
